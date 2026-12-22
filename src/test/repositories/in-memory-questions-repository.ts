@@ -1,6 +1,6 @@
-import type { Question } from '@/domain/forum/enterprise/entities/question.js';
-import type { QuestionsRepository } from '@/domain/repositories/questions-repository.js';
-import type { PaginationParams } from '@/core/repositories/pagination-params.js';
+import type { Question } from "@/domain/forum/enterprise/entities/question.js";
+import type { QuestionsRepository } from "@/domain/repositories/questions-repository.js";
+import type { PaginationParams } from "@/core/repositories/pagination-params.js";
 
 export class InMemoryQuestionsRepository implements QuestionsRepository {
   public items: Question[] = [];
@@ -28,7 +28,9 @@ export class InMemoryQuestionsRepository implements QuestionsRepository {
   }
 
   async save(question: Question) {
-    const itemIndex = this.items.findIndex((item) => item.id.toString() === question.id.toString());
+    const itemIndex = this.items.findIndex(
+      (item) => item.id.toString() === question.id.toString(),
+    );
 
     if (itemIndex >= 0) {
       this.items[itemIndex] = question;
@@ -36,7 +38,9 @@ export class InMemoryQuestionsRepository implements QuestionsRepository {
   }
 
   async delete(question: Question) {
-    const itemIndex = this.items.findIndex((item) => item.id.toString() === question.id.toString());
+    const itemIndex = this.items.findIndex(
+      (item) => item.id.toString() === question.id.toString(),
+    );
 
     if (itemIndex >= 0) {
       this.items.splice(itemIndex, 1);

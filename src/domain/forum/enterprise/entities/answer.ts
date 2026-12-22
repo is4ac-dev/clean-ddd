@@ -1,6 +1,6 @@
-import { Entity } from '@/core/entities/entity.js';
-import type { UniqueEntityId } from '@/core/entities/unique-entity-id.js';
-import type { Optional } from '@/core/types/optional.js';
+import { Entity } from "@/core/entities/entity.js";
+import type { UniqueEntityId } from "@/core/entities/unique-entity-id.js";
+import type { Optional } from "@/core/types/optional.js";
 
 export interface AnswerProps {
   authorId: UniqueEntityId;
@@ -32,7 +32,7 @@ export class Answer extends Entity<AnswerProps> {
   }
 
   get excerpt() {
-    return this.content.substring(0, 120).trimEnd().concat('...');
+    return this.content.substring(0, 120).trimEnd().concat("...");
   }
 
   private touch() {
@@ -44,7 +44,10 @@ export class Answer extends Entity<AnswerProps> {
     this.touch();
   }
 
-  static create(props: Optional<AnswerProps, 'createdAt'>, id?: UniqueEntityId) {
+  static create(
+    props: Optional<AnswerProps, "createdAt">,
+    id?: UniqueEntityId,
+  ) {
     const answer = new Answer(
       {
         ...props,

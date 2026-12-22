@@ -1,6 +1,6 @@
-import type { AnswerComment } from '@/domain/forum/enterprise/entities/answer-comment.js';
-import type { AnswerCommentsRepository } from '@/domain/repositories/answer-comments-repository.js';
-import type { PaginationParams } from '@/core/repositories/pagination-params.js';
+import type { AnswerComment } from "@/domain/forum/enterprise/entities/answer-comment.js";
+import type { AnswerCommentsRepository } from "@/domain/repositories/answer-comments-repository.js";
+import type { PaginationParams } from "@/core/repositories/pagination-params.js";
 
 export class InMemoryAnswerCommentsRepository implements AnswerCommentsRepository {
   public items: AnswerComment[] = [];
@@ -22,7 +22,9 @@ export class InMemoryAnswerCommentsRepository implements AnswerCommentsRepositor
   }
 
   async delete(answerComment: AnswerComment) {
-    const itemIndex = this.items.findIndex((item) => item.id.toString() === answerComment.id.toString());
+    const itemIndex = this.items.findIndex(
+      (item) => item.id.toString() === answerComment.id.toString(),
+    );
 
     if (itemIndex >= 0) {
       this.items.splice(itemIndex, 1);

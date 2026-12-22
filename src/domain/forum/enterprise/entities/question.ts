@@ -1,8 +1,8 @@
-import { Slug } from '@/domain/forum/enterprise/entities/value-objects/slug.js';
-import { Entity } from '@/core/entities/entity.js';
-import type { UniqueEntityId } from '@/core/entities/unique-entity-id.js';
-import type { Optional } from '@/core/types/optional.js';
-import dayjs from 'dayjs';
+import { Slug } from "@/domain/forum/enterprise/entities/value-objects/slug.js";
+import { Entity } from "@/core/entities/entity.js";
+import type { UniqueEntityId } from "@/core/entities/unique-entity-id.js";
+import type { Optional } from "@/core/types/optional.js";
+import dayjs from "dayjs";
 
 export interface QuestionProps {
   authorId: UniqueEntityId;
@@ -44,7 +44,7 @@ export class Question extends Entity<QuestionProps> {
   }
 
   get isNew(): boolean {
-    return dayjs().diff(this.createdAt, 'days') <= 3;
+    return dayjs().diff(this.createdAt, "days") <= 3;
   }
 
   get excerpt() {
@@ -52,7 +52,7 @@ export class Question extends Entity<QuestionProps> {
       return this.content;
     }
 
-    return this.content.substring(0, 120).trimEnd().concat('...');
+    return this.content.substring(0, 120).trimEnd().concat("...");
   }
 
   private touch() {
@@ -75,7 +75,10 @@ export class Question extends Entity<QuestionProps> {
     this.touch();
   }
 
-  static create(props: Optional<QuestionProps, 'createdAt' | 'slug'>, id?: UniqueEntityId) {
+  static create(
+    props: Optional<QuestionProps, "createdAt" | "slug">,
+    id?: UniqueEntityId,
+  ) {
     const question = new Question(
       {
         ...props,

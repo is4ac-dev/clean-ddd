@@ -1,4 +1,4 @@
-import { UniqueEntityId } from '@/core/entities/unique-entity-id.js';
+import { UniqueEntityId } from "@/core/entities/unique-entity-id.js";
 
 export class Entity<Props> {
   private _id: UniqueEntityId;

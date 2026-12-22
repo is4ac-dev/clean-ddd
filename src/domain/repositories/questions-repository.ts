@@ -1,5 +1,5 @@
-import type { PaginationParams } from '@/core/repositories/pagination-params.js';
-import type { Question } from '../forum/enterprise/entities/question.js';
+import type { PaginationParams } from "@/core/repositories/pagination-params.js";
+import type { Question } from "../forum/enterprise/entities/question.js";
 
 export interface QuestionsRepository {
   findById(id: string): Promise<Question | null>;
