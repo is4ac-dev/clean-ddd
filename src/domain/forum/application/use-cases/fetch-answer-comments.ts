@@ -1,14 +1,18 @@
-import type { AnswerCommentsRepository } from '@/domain/repositories/answer-comments-repository.js';
-import type { AnswerComment } from '../../enterprise/entities/answer-comment.js';
+import { right, type Either } from "@/core/either.js";
+import type { AnswerCommentsRepository } from "@/domain/repositories/answer-comments-repository.js";
+import type { AnswerComment } from "../../enterprise/entities/answer-comment.js";
 
 interface FetchAnswerCommentsUseCaseRequest {
   answerId: string;
   page: number;
 }
 
-interface FetchAnswerCommentsUseCaseResponse {
-  answerComments: AnswerComment[];
-}
+type FetchAnswerCommentsUseCaseResponse = Either<
+  null,
+  {
+    answerComments: AnswerComment[];
+  }
+>;
 
 export class FetchAnswerCommentsUseCase {
   constructor(private answerCommentsRepository: AnswerCommentsRepository) {}
@@ -17,8 +21,11 @@ export class FetchAnswerCommentsUseCase {
     answerId,
     page,
   }: FetchAnswerCommentsUseCaseRequest): Promise<FetchAnswerCommentsUseCaseResponse> {
-    const answerComments = await this.answerCommentsRepository.findManyByAnswerId(answerId, { page });
+    const answerComments =
+      await this.answerCommentsRepository.findManyByAnswerId(answerId, {
+        page,
+      });
 
-    return { answerComments };
+    return right({ answerComments });
   }
 }

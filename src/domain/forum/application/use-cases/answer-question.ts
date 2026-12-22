@@ -1,6 +1,7 @@
-import { UniqueEntityId } from '@/core/entities/unique-entity-id.js';
-import { Answer } from '@/domain/forum/enterprise/entities/answer.js';
-import type { AnswersRepository } from '@/domain/repositories/answers-repository.js';
+import { right, type Either } from "@/core/either.js";
+import { UniqueEntityId } from "@/core/entities/unique-entity-id.js";
+import { Answer } from "@/domain/forum/enterprise/entities/answer.js";
+import type { AnswersRepository } from "@/domain/repositories/answers-repository.js";
 
 interface AnswerQuestionUseCaseRequest {
   instructorId: string;
@@ -8,9 +9,12 @@ interface AnswerQuestionUseCaseRequest {
   content: string;
 }
 
-interface AnswerQuestionUseCaseResponse {
-  answer: Answer;
-}
+type AnswerQuestionUseCaseResponse = Either<
+  null,
+  {
+    answer: Answer;
+  }
+>;
 
 export class AnswerQuestionUseCase {
   constructor(private answersRepository: AnswersRepository) {}
@@ -28,6 +32,6 @@ export class AnswerQuestionUseCase {
 
     await this.answersRepository.create(answer);
 
-    return { answer };
+    return right({ answer });
   }
 }

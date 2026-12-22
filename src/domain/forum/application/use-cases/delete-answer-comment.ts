@@ -1,24 +1,38 @@
-import type { AnswerCommentsRepository } from '@/domain/repositories/answer-comments-repository.js';
+import { left, right, type Either } from "@/core/either.js";
+import type { AnswerCommentsRepository } from "@/domain/repositories/answer-comments-repository.js";
+import { ResourceNotFoundError } from "./errors/resource-not-found-error.js";
+import { NotAllowedError } from "./errors/not-allowed-error.js";
 
 interface DeleteAnswerCommentUseCaseRequest {
   authorId: string;
   answerCommentId: string;
 }
 
+type DeleteAnswerCommentUseCaseResponse = Either<
+  ResourceNotFoundError | NotAllowedError,
+  {}
+>;
+
 export class DeleteAnswerCommentUseCase {
   constructor(private answerCommentsRepository: AnswerCommentsRepository) {}
 
-  async execute({ authorId, answerCommentId }: DeleteAnswerCommentUseCaseRequest): Promise<void> {
-    const answerComment = await this.answerCommentsRepository.findById(answerCommentId);
+  async execute({
+    authorId,
+    answerCommentId,
+  }: DeleteAnswerCommentUseCaseRequest): Promise<DeleteAnswerCommentUseCaseResponse> {
+    const answerComment =
+      await this.answerCommentsRepository.findById(answerCommentId);
 
     if (!answerComment) {
-      throw new Error('Answer comment not found');
+      return left(new ResourceNotFoundError());
     }
 
     if (authorId !== answerComment.authorId.toString()) {
-      throw new Error('Not allowed');
+      return left(new NotAllowedError());
     }
 
     await this.answerCommentsRepository.delete(answerComment);
+
+    return right({});
   }
 }

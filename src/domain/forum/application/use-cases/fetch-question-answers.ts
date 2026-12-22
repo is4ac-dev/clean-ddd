@@ -1,14 +1,18 @@
-import type { AnswersRepository } from '@/domain/repositories/answers-repository.js';
-import type { Answer } from '../../enterprise/entities/answer.js';
+import { right, type Either } from "@/core/either.js";
+import type { AnswersRepository } from "@/domain/repositories/answers-repository.js";
+import type { Answer } from "../../enterprise/entities/answer.js";
 
 interface FetchQuestionAnswersUseCaseRequest {
   questionId: string;
   page: number;
 }
 
-interface FetchQuestionAnswersUseCaseResponse {
-  answers: Answer[];
-}
+type FetchQuestionAnswersUseCaseResponse = Either<
+  null,
+  {
+    answers: Answer[];
+  }
+>;
 
 export class FetchQuestionAnswersUseCase {
   constructor(private answersRepository: AnswersRepository) {}
@@ -17,8 +21,11 @@ export class FetchQuestionAnswersUseCase {
     questionId,
     page,
   }: FetchQuestionAnswersUseCaseRequest): Promise<FetchQuestionAnswersUseCaseResponse> {
-    const answers = await this.answersRepository.findManyByQuestionId(questionId, { page });
+    const answers = await this.answersRepository.findManyByQuestionId(
+      questionId,
+      { page },
+    );
 
-    return { answers };
+    return right({ answers });
   }
 }
